@@ -1,3 +1,4 @@
+#ifdef __PRUEBAS_ALUMNO_C__
 #include "pa2m.h"
 #include "../src/tda_ejemplo.h"
 
@@ -145,3 +146,4 @@ void pruebas_tda2()
     pa2m_nuevo_grupo("Pruebas de Parámetros Inválidos del TDA 2");
     pruebas_de_parametros_invalidos();
 }
+#endif

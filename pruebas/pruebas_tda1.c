@@ -1,3 +1,4 @@
+#ifdef __PRUEBAS_ALUMNO_C__
 #include "pa2m.h"
 #include <stdbool.h>
 
@@ -88,3 +89,4 @@ void pruebas_tda1() {
     pa2m_nuevo_grupo("Pruebas de Primitiva 2 del TDA 1");
     pruebas_de_verificacion_de_paridad();
 }
+#endif

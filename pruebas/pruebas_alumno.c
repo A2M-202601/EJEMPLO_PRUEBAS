@@ -1,3 +1,4 @@
+#define __PRUEBAS_ALUMNO_C__
 #include "pruebas_tda1.c"
 #include "pruebas_tda2.c"
 
