@@ -4,11 +4,11 @@ CC = gcc
 
 all: clean valgrind_alumno
 
-pruebas_alumno: pruebas/pruebas_alumno.c tda_ejemplo.c
-	$(CC) $(CFLAGS) pruebas/pruebas_alumno.c tda_ejemplo.c -o pruebas_alumno
-
 valgrind_alumno: pruebas_alumno
 	valgrind $(VALGRIND_FLAGS) ./pruebas_alumno
+
+pruebas_alumno: src/*.c
+	$(CC) $(CFLAGS) src/*.c pruebas/*.c -o pruebas_alumno
 
 clean:
 	rm -f pruebas_alumno

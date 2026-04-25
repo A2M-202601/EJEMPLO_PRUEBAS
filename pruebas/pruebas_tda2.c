@@ -1,33 +1,33 @@
 #include "pa2m.h"
-#include "../tda_ejemplo.h"
+#include "../src/tda_ejemplo.h"
 
 /**
  * DISCLAIMER:
- * 
- * Estas pruebas son solo un ejemplo de cómo se deberían ser las pruebas de 
- * sus tps, y no son suficientes para probar completamente el funcionamiento 
+ *
+ * Estas pruebas son solo un ejemplo de cómo se deberían ser las pruebas de
+ * sus tps, y no son suficientes para probar completamente el funcionamiento
  * de un TDA.
- * 
- * No están completas ni tienen una cobertura exhaustiva, simplemente se 
- * muestran algunos ejemplos de pruebas unitarias en base a sus primitivas 
+ *
+ * No están completas ni tienen una cobertura exhaustiva, simplemente se
+ * muestran algunos ejemplos de pruebas unitarias en base a sus primitivas
  * básicas.
- * 
- * Sus pruebas deben tener una cobertura exhaustiva de las primitivas de cada 
+ *
+ * Sus pruebas deben tener una cobertura exhaustiva de las primitivas de cada
  * TDA correspondiente, y deben ser ampliadas para cumplir con dicha cobertura.
  */
 
-
 /**
  * Pruebas de creación del TDA 2
- * 
- * A continuación se presentan ejemplos de pruebas unitarias de creación del 
- * TDA de ejemplo. Al final, se muestra una función que agrupa todas las 
- * pruebas de creación. 
+ *
+ * A continuación se presentan ejemplos de pruebas unitarias de creación del
+ * TDA de ejemplo. Al final, se muestra una función que agrupa todas las
+ * pruebas de creación.
  */
 
-void prueba_crear_un_tda_correctamente() {
+void prueba_crear_un_tda_correctamente()
+{
     // Inicialización
-    tda_t* tda = tda_crear();
+    tda_t *tda = tda_crear();
 
     int cantidad = tda_cantidad(tda);
 
@@ -39,21 +39,23 @@ void prueba_crear_un_tda_correctamente() {
     tda_destruir(tda);
 }
 
-void pruebas_de_creacion() {
+void pruebas_de_creacion()
+{
     prueba_crear_un_tda_correctamente();
 }
 
 /**
  * Pruebas de inserción del TDA 2
- * 
- * A continuación se presentan ejemplos de pruebas unitarias de inserción del 
- * TDA de ejemplo. Al final, se muestra una función que agrupa todas las 
- * pruebas de inserción. 
+ *
+ * A continuación se presentan ejemplos de pruebas unitarias de inserción del
+ * TDA de ejemplo. Al final, se muestra una función que agrupa todas las
+ * pruebas de inserción.
  */
 
-void prueba_insertar_un_elemento_en_el_tda() {
+void prueba_insertar_un_elemento_en_el_tda()
+{
     // Inicialización
-    tda_t* contenedor = tda_crear();
+    tda_t *contenedor = tda_crear();
     int elemento = 10;
 
     int resultado = tda_insertar(contenedor, &elemento);
@@ -65,9 +67,10 @@ void prueba_insertar_un_elemento_en_el_tda() {
     tda_destruir(contenedor);
 }
 
-void prueba_insertar_multiples_elementos_en_el_tda() {
+void prueba_insertar_multiples_elementos_en_el_tda()
+{
     // Inicialización
-    tda_t* contenedor = tda_crear();
+    tda_t *contenedor = tda_crear();
     int elemento1 = 10;
     int elemento2 = 100;
     int elemento3 = 1000;
@@ -87,7 +90,8 @@ void prueba_insertar_multiples_elementos_en_el_tda() {
     tda_destruir(contenedor);
 }
 
-void pruebas_de_insercion() {
+void pruebas_de_insercion()
+{
     prueba_insertar_un_elemento_en_el_tda();
 
     prueba_insertar_multiples_elementos_en_el_tda();
@@ -95,15 +99,16 @@ void pruebas_de_insercion() {
 
 /**
  * Pruebas de parámetros inválidos del TDA 2
- * 
+ *
  * A continuación se presentan ejemplos de pruebas unitarias de verificación
- * de parámetros inválidos del TDA de ejemplo. Al final, se muestra una función 
- * que agrupa todas las pruebas de parámetros inválidos. 
+ * de parámetros inválidos del TDA de ejemplo. Al final, se muestra una función
+ * que agrupa todas las pruebas de parámetros inválidos.
  */
 
-void prueba_insertar_un_elemento_en_un_tda_invalido() {
+void prueba_insertar_un_elemento_en_un_tda_invalido()
+{
     // Inicialización
-    tda_t* contenedor = NULL;
+    tda_t *contenedor = NULL;
     int elemento = 42;
 
     int resultado = tda_insertar(contenedor, &elemento);
@@ -115,21 +120,22 @@ void prueba_insertar_un_elemento_en_un_tda_invalido() {
     tda_destruir(contenedor);
 }
 
-void pruebas_de_parametros_invalidos() {
+void pruebas_de_parametros_invalidos()
+{
     prueba_insertar_un_elemento_en_un_tda_invalido();
 }
 
-
 /**
- * Al final, se muestra una función que agrupa todas los grupos de pruebas del 
- * TDA 2. Estos grupos de pruebas son ejemplos de cómo se agrupar las pruebas, 
+ * Al final, se muestra una función que agrupa todas los grupos de pruebas del
+ * TDA 2. Estos grupos de pruebas son ejemplos de cómo se agrupar las pruebas,
  * y de algunos grupos de pruebas que pueden usar para probar sus TDAs.
- * 
- * Como se dijo antes, estas pruebas no son exhaustivas, y por ende, se deben 
- * ampliar para cumplir con una cobertura exhaustiva. 
+ *
+ * Como se dijo antes, estas pruebas no son exhaustivas, y por ende, se deben
+ * ampliar para cumplir con una cobertura exhaustiva.
  */
 
-void pruebas_tda2() {
+void pruebas_tda2()
+{
     pa2m_nuevo_grupo("Pruebas de Creación del TDA 2");
     pruebas_de_creacion();
 
