@@ -7,7 +7,7 @@ all: clean valgrind_alumno
 valgrind_alumno: pruebas_alumno
 	valgrind $(VALGRIND_FLAGS) ./pruebas_alumno
 
-pruebas_alumno: src/*.c
+pruebas_alumno: src/*.c pruebas/*.c
 	$(CC) $(CFLAGS) src/*.c pruebas/*.c -o pruebas_alumno
 
 clean:
