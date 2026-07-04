@@ -1,52 +1,38 @@
 #ifndef __PA2M_H_
 #define __PA2M_H_
 
-#include <stdarg.h>
-#include <stdio.h>
+/**
+ * Registra y reporta una prueba: evalúa 'afirmacion' e imprime su resultado.
+ *
+ * 'descripcion' es una cadena de formato al estilo printf, seguida de los
+ * argumentos correspondientes al mismo. 
+ *
+ * Pre: 'descripcion' es una cadena válida (no NULL, terminada en '\0') y los
+ *      argumentos variádicos se corresponden con sus especificadores de formato.
+ * Post: cuenta una prueba corrida. Si 'afirmacion' es falsa (0), además la
+ *       cuenta como fallida. Imprime una línea con ✓ (éxito) o ✗ (fallo)
+ *       seguida de la descripción.
+ */
+void pa2m_afirmar(int afirmacion, const char *descripcion, ...);
 
-#define BLANCO "\x1b[37;1m"
-#define VERDE "\x1b[32;1m"
-#define ROJO "\x1b[31;1m"
-#define AMARILLO "\x1b[33;1m"
-#define NORMAL "\x1b[0m"
+/**
+ * Imprime un encabezado para agrupar visualmente las pruebas que siguen.
+ *
+ * Pre: 'descripcion' es una cadena válida (no NULL, terminada en '\0').
+ * Post: imprime el título 'descripcion' subrayado. No modifica los contadores
+ *       de pruebas.
+ */
+void pa2m_nuevo_grupo(const char *descripcion);
 
-#define TILDE "✓"
-#define CRUZ "✗"
-
-int __pa2m_cantidad_de_pruebas_corridas = 0;
-int __pa2m_cantidad_de_pruebas_fallidas = 0;
-
-void pa2m_afirmar(int afirmacion, const char *descripcion, ...) {
-	if (afirmacion) {
-	printf(VERDE TILDE " ");
-	} else {
-	__pa2m_cantidad_de_pruebas_fallidas++;
-	printf(ROJO CRUZ " ");
-	}
-	printf(BLANCO);
-	va_list va_list;
-	va_start(va_list, descripcion);
-	vprintf(descripcion, va_list);
-	va_end(va_list);
-	printf(NORMAL "\n");
-	fflush(stdout);
-	__pa2m_cantidad_de_pruebas_corridas++;
-}
-
-void pa2m_nuevo_grupo(const char *descripcion) {
-	printf(AMARILLO "\n%s\n", descripcion);
-	while (*(descripcion++))
-	printf("=");
-	printf(BLANCO "\n");
-}
-
-int pa2m_mostrar_reporte() {
-	printf("\n---------------------------------\n"
-			"%i pruebas corridas, %i errores - %s\n" NORMAL,
-			__pa2m_cantidad_de_pruebas_corridas,
-			__pa2m_cantidad_de_pruebas_fallidas,
-			__pa2m_cantidad_de_pruebas_fallidas == 0 ? "OK" : "D:");
-	return __pa2m_cantidad_de_pruebas_fallidas;
-}
+/**
+ * Imprime el reporte final con la cantidad de pruebas corridas y fallidas.
+ *
+ * Pensada para llamarse una vez, al terminar todas las pruebas. Su valor de
+ * retorno sirve como código de salida del programa (0 indica éxito).
+ *
+ * Post: imprime el resumen y devuelve la cantidad de pruebas fallidas (0 si
+ *       todas pasaron).
+ */
+int pa2m_mostrar_reporte();
 
 #endif // __PA2M_H_

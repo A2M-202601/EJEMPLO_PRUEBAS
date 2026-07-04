@@ -9,16 +9,26 @@
  */
 
 struct tda {
-    int dummy;
+	int dummy;
 };
 
-tda_t* tda_crear() { return malloc(sizeof(tda_t)); }
+tda_t *tda_crear()
+{
+	return malloc(sizeof(tda_t));
+}
 
-int tda_insertar(tda_t* tda, void* elemento) { return tda ? 0 : -1; }
+int tda_insertar(tda_t *tda, void *elemento)
+{
+	return tda ? 0 : -1;
+}
 
-int tda_cantidad(tda_t* tda) { return tda ? 0 : -1; }
+int tda_cantidad(tda_t *tda)
+{
+	return tda ? 0 : -1;
+}
 
-void tda_destruir(tda_t* tda) {
-    if (tda)
-        free(tda);
+void tda_destruir(tda_t *tda)
+{
+	if (tda)
+		free(tda);
 }
